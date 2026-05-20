@@ -1,6 +1,5 @@
-streamlit
+dash
 pandas
 numpy
 plotly
 scikit-learn
-openpyxl

@@ -1,32 +1,32 @@
 # Restaurant Recommendation System
 
-KNN and text-similarity based recommendation dashboard for restaurant discovery using Yelp-style business and review data.
+This project is a Yelp-style restaurant recommendation engine. The original coursework used processed business and review tables, KNN over restaurant categories, and TF-IDF similarity over review text. This cleaned version keeps the original Streamlit script as a reference, but the primary portfolio app is now implemented in Dash.
 
-## Portfolio Context
+## Recommendation Logic
 
-This repository is a cleaned public portfolio version of coursework/project material maintained under Snega Murugan's GitHub profile. Raw folders, virtual environments, private keys, and large datasets were intentionally excluded.
+The app combines two signals:
 
-## Features
+- **Structured similarity:** one-hot encoded city and cuisine preferences are passed into a nearest-neighbor model.
+- **Text similarity:** the user's review-theme input is compared against restaurant review themes with TF-IDF and cosine similarity.
 
-- Professional Streamlit dashboard or app entrypoint.
-- Sample data included so the project can run without private credentials.
-- Original analysis/code artifacts preserved where safe.
-- Clear setup and run instructions for recruiters and technical reviewers.
+The final ranking prioritizes restaurants that match the selected city, cuisine, minimum rating, and review language.
 
-## Setup
+## Files
 
-```powershell
-python -m venv .venv
-.\.venv\Scriptsctivate
-pip install -r requirements.txt
-```
+- `dash_app.py` - professional Dash dashboard and recommendation interface.
+- `src/original_streamlit_app.py` - original project app preserved for traceability.
+- `data/restaurants_sample.csv` - compact public sample for the Dash implementation.
+- `data/result_df_original_sample.csv` - selected original processed feature table.
 
 ## Run
 
 ```powershell
-streamlit run streamlit_app.py
+python -m venv .venv
+.\.venv\Scripts\activate
+pip install -r requirements.txt
+python dash_app.py
 ```
 
-## Notes
+## Portfolio Note
 
-- This is an educational portfolio project. Validate results before using them for business or policy decisions.
+Large Yelp raw JSON files and heavyweight processed review tables are not committed. The repository focuses on the recommendation logic and a runnable interface rather than raw data volume.
