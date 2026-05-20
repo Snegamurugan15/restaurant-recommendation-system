@@ -1,24 +1,33 @@
 # Restaurant Recommendation System
 
-This project is a Yelp-style restaurant recommendation engine. The original coursework used processed business and review tables, KNN over restaurant categories, and TF-IDF similarity over review text. This cleaned version keeps the original Streamlit script as a reference, but the primary portfolio app is now implemented in Dash.
+This project is a Yelp-style restaurant recommendation engine built from the full coursework folder under `BDA term 1/Projects Term 1/Nikhil Shah`. The original work included EDA notebooks, a Streamlit recommendation app, raw Yelp business data, processed review tables, and a category-feature matrix for KNN modeling.
+
+The public GitHub version now preserves the original project code and adds a cleaner Dash implementation for portfolio review. The large raw Yelp files are represented with samples and documentation so the repository stays usable on GitHub.
+
+## Original Project Material Included
+
+- `original_project/codes/Restaurant_recommendation_system.py` - original Streamlit recommendation app.
+- `original_project/codes/Restaurant_recommendations_with_EDA.ipynb` - original EDA and model-building notebook.
+- `original_project/docs/Restaurant_recommendations_with_EDA.pdf` - exported notebook/report reference.
+- `original_project/ORIGINAL_README.txt` - original run notes from the coursework folder.
+- `data/result_df.csv` - original processed feature matrix used for category-based KNN recommendations.
+
+## Clean Portfolio Implementation
+
+- `dash_app.py` - Dash app using KNN-style structured similarity and TF-IDF review-theme similarity.
+- `data/restaurants_sample.csv` - compact curated sample for running the Dash app.
+- `data/samples/` - sampled versions of the original full Yelp/processed data files.
 
 ## Recommendation Logic
 
-The app combines two signals:
+The original project used two recommendation signals:
 
-- **Structured similarity:** one-hot encoded city and cuisine preferences are passed into a nearest-neighbor model.
-- **Text similarity:** the user's review-theme input is compared against restaurant review themes with TF-IDF and cosine similarity.
+1. **Category similarity:** restaurant category indicators are converted into a feature matrix and searched with KNN.
+2. **Review-text similarity:** user text is matched against aggregated review text using TF-IDF and nearest-neighbor similarity.
 
-The final ranking prioritizes restaurants that match the selected city, cuisine, minimum rating, and review language.
+The Dash version keeps the same idea in a cleaner, smaller interface so reviewers can run it quickly. The original Streamlit app and EDA notebook are retained for traceability.
 
-## Files
-
-- `dash_app.py` - professional Dash dashboard and recommendation interface.
-- `src/original_streamlit_app.py` - original project app preserved for traceability.
-- `data/restaurants_sample.csv` - compact public sample for the Dash implementation.
-- `data/result_df_original_sample.csv` - selected original processed feature table.
-
-## Run
+## Run Dash App
 
 ```powershell
 python -m venv .venv
@@ -27,6 +36,23 @@ pip install -r requirements.txt
 python dash_app.py
 ```
 
+## Running the Original App
+
+The original Streamlit app expects the full processed data folder layout:
+
+```text
+Homan/
+  codes/
+  processed data/
+  raw data/
+```
+
+Because the largest raw file is over 100 MB, the full raw dataset is not committed. Recreate the original folder locally from the Yelp dataset, then run:
+
+```powershell
+streamlit run original_project/codes/Restaurant_recommendation_system.py
+```
+
 ## Portfolio Note
 
-Large Yelp raw JSON files and heavyweight processed review tables are not committed. The repository focuses on the recommendation logic and a runnable interface rather than raw data volume.
+This repo is intentionally a hybrid: it preserves the original coursework code and notebook, while also adding a cleaner Dash app that demonstrates the recommendation logic in a professional, runnable form.

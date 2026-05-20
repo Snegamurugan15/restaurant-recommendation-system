@@ -12,3 +12,6 @@ outputs/
 models/
 checkpoints/
 large_data/
+raw_data/
+full_data/
+*.zip
