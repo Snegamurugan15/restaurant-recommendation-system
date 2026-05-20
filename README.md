@@ -1,6 +1,6 @@
 # Restaurant Recommendation System
 
-This project is a Yelp-style restaurant recommendation engine built from the full coursework folder under `BDA term 1/Projects Term 1/Nikhil Shah`. The original work included EDA notebooks, a Streamlit recommendation app, raw Yelp business data, processed review tables, and a category-feature matrix for KNN modeling.
+This project is a Yelp-style restaurant recommendation engine built during the first semester of my Big Data Analytics course. The original work included EDA notebooks, a Streamlit recommendation app, raw Yelp business data, processed review tables, and a category-feature matrix for KNN modeling.
 
 The public GitHub version now preserves the original project code and adds a cleaner Dash implementation for portfolio review. The large raw Yelp files are represented with samples and documentation so the repository stays usable on GitHub.
 
